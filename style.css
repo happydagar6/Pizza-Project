@@ -1,0 +1,416 @@
+/* =========================================
+   GLOBAL RESET & VARIABLES
+   ========================================= */
+:root {
+    --bg-color: #0c0c0c;
+    --text-color: #ffffff;
+    --primary-red: #c01f25;
+    --grey-text: #b3b3b3;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Reusable Utility Classes */
+.wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+/* Headings with Red Underline */
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 3rem;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.section-title::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-red);
+}
+
+/* =========================================
+   PART 1: HEADER & NAVIGATION
+   ========================================= */
+.fixed-header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    z-index: 1000;
+    border-bottom: 1px solid #222;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+}
+
+.brand a {
+    font-size: 1.25rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary-red);
+}
+
+.social-icons a {
+    margin-left: 15px;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--primary-red);
+}
+
+/* =========================================
+   PART 2: MAIN CONTENT (HERO)
+   ========================================= */
+.hero-section {
+    margin-top: 60px; /* Offset for fixed header */
+    height: 80vh;
+    min-height: 500px;
+    /* CSS Background Image Implementation */
+    background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    color: var(--grey-text);
+    font-size: 1rem;
+}
+
+/* =========================================
+   PART 3: ABOUT US
+   ========================================= */
+.about-flex {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.about-text {
+    flex: 1;
+    color: var(--grey-text);
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+/* =========================================
+   PART 4: MENU
+   ========================================= */
+.menu-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 3rem auto;
+    color: var(--grey-text);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #111;
+    padding: 15px;
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(192, 31, 37, 0.2);
+}
+
+.menu-item img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.menu-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.menu-info p {
+    font-size: 0.9rem;
+    color: var(--grey-text);
+}
+
+/* =========================================
+   PART 5: CAROUSEL (Bootstrap overrides)
+   ========================================= */
+#carousel-section {
+    background-color: #111;
+}
+
+.carousel-item img {
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* =========================================
+   PART 6: GALLERY
+   ========================================= */
+.gallery-layout {
+    display: flex;
+    gap: 15px;
+}
+
+.gallery-main {
+    flex: 1;
+}
+
+.gallery-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.gallery-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+    aspect-ratio: 1 / 1;
+}
+
+/* =========================================
+   PART 7: FIND US
+   ========================================= */
+.find-us-flex {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.find-us-info {
+    flex: 1;
+}
+
+.find-us-info p {
+    color: var(--grey-text);
+    margin-bottom: 2rem;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.contact-item i {
+    color: var(--text-color);
+    margin-top: 4px;
+    font-size: 1.2rem;
+}
+
+.phone-numbers {
+    display: flex;
+    flex-direction: column;
+}
+
+.find-us-map {
+    flex: 1;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* =========================================
+   PART 8: FOOTER
+   ========================================= */
+.main-footer {
+    background-color: #151515;
+    padding: 30px 0;
+    border-top: 1px solid #333;
+}
+
+.footer-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-logo img {
+    display: block;
+}
+
+.footer-contact {
+    display: flex;
+    gap: 40px;
+}
+
+.footer-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-contact-item i {
+    font-size: 1.2rem;
+}
+
+/* =========================================
+   PART 9: RESPONSIVE DESIGN (Media Queries)
+   ========================================= */
+
+/* Tablets & Small Desktops */
+@media screen and (max-width: 992px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .about-flex, .find-us-flex {
+        flex-direction: column;
+    }
+    
+    .gallery-layout {
+        flex-direction: column;
+    }
+    
+    .gallery-main img {
+        height: 300px; /* Limit height on stacking */
+    }
+}
+
+/* Mobile Devices */
+@media screen and (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px;
+    }
+    
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .hero-section {
+        margin-top: 110px; /* Increased offset due to stacked header */
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .footer-flex {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    
+    .footer-contact {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: 1fr; /* Stacks gallery fully on very small screens */
+    }
+}
